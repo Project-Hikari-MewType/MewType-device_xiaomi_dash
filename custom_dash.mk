@@ -11,16 +11,14 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/dash/device.mk)
 
 # Inherit some common LineageOS stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
-ifeq ($(PRODUCT_BRAND),EvolutionX)
-# Inherit some common Evolution-X stuff.
-$(call inherit-product, device/xiaomi/dash/evolution.mk)
-endif
+# Bypass Lock State for Fenrir
+$(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
 
 # Device identifier.
 PRODUCT_DEVICE := dash
-PRODUCT_NAME := lineage_dash
+PRODUCT_NAME := custom_dash
 PRODUCT_BRAND := POCO
 PRODUCT_MODEL := 2602BPC18G
 PRODUCT_MANUFACTURER := Xiaomi
