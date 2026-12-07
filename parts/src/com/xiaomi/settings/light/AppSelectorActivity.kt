@@ -13,7 +13,7 @@ class AppSelectorActivity : CollapsingToolbarBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_backlight_app_selector)
-        val titleExtra = intent.getStringExtra("title") ?: "Select Apps"
+        val titleExtra = intent.getStringExtra("title") ?: getString(R.string.app_selector_default_title)
         val prefKey = intent.getStringExtra("prefKey") ?: AppSelectorFragment.PREF_AUTO_APPS
 
         title = titleExtra

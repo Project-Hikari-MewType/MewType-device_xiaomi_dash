@@ -9,7 +9,7 @@
 
     <!-- Touch settings -->
     <string name="touch_title">High Touch Sampling Rate</string>
-    <string name="touch_row_summary">Force 240Hz everywhere. When off, high rate applies in games only</string>
+    <string name="touch_row_summary">Force 120Hz everywhere. When off, high rate applies in games only</string>
     <string name="touch_tile_forced">Forced everywhere</string>
     <string name="touch_tile_auto">Games only</string>
     <string name="touch_tile_gaming">Game Mode ON</string>
@@ -35,6 +35,7 @@
     <string name="light_dynamic_notifications_title">Dynamic notifications</string>
     <string name="light_dynamic_notifications_summary">Pulse top and bottom light with different random colors</string>
     <string name="light_dynamic_notifications_apps_title">Select apps for dynamic notifications</string>
+    <string name="app_selector_default_title">Select Apps</string>
     <string name="light_music_title">Rhythmic light effects</string>
     <string name="light_music_summary">Follow the beat, rhythm and bass of music</string>
     <string name="light_music_apps_title">Select music apps</string>
