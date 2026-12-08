@@ -106,6 +106,8 @@ class DashUdfpsHandler : public UdfpsHandler {
     void onAuthenticationSucceeded() override {
         mAuthSuccess = true;
         setFingerDown(false);
+        // Reset exponential backoff on successful auth.
+        mAuthRetryDelayMs = 200;
         std::thread([this]() {
             std::this_thread::sleep_for(std::chrono::milliseconds(200));
             mAuthSuccess = false;
@@ -113,7 +115,16 @@ class DashUdfpsHandler : public UdfpsHandler {
     }
 
     void onAuthenticationFailed() override {
+        // Exponential backoff: increase retry delay up to 2000ms cap.
+        if (mAuthRetryDelayMs < 2000) {
+            mAuthRetryDelayMs *= 2;
+        }
         setFingerDown(false);
+        // Apply backoff delay before next auth attempt.
+        std::thread([this]() {
+            std::this_thread::sleep_for(std::chrono::milliseconds(mAuthRetryDelayMs));
+            mAuthRetryDelayMs = 200; // Reset after waiting.
+        }).detach();
     }
 
     void cancel() {
@@ -124,6 +135,7 @@ class DashUdfpsHandler : public UdfpsHandler {
     fingerprint_device_t* mDevice;
     android::base::unique_fd touch_fd_;
     bool mAuthSuccess = false;
+    int mAuthRetryDelayMs = 200;
 
     void setFodStatus(int value) {
         touch_base data = {
