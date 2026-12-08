@@ -58,6 +58,10 @@
 	ta-ac-charger-current = <0x2dc6c0>;
 	temp-t4-threshold = <0x32>;
 };
+&goodix_fp {
+	compatible = "mediatek,goodix-fp";
+	fod_low_attn = <50>;
+};
 
 &low_battery_throttling {
 	bat0-thd-volts-h = <0xd3e 0xcda 0xc8a 0xd84 0xd20 0xc8a 0xdca 0xd66 0xc8a 0xe38 0xdd4 0xc8a>;
