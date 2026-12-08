@@ -1,6 +1,11 @@
 on early-boot
     chown system system /sys/class/xiaomi_fp/xiaomi-fp/device/fingerdown
     chmod 0664 /sys/class/xiaomi_fp/xiaomi-fp/device/fingerdown
+    # Enable fingerprint clock early to reduce auth latency
+    chown system system /sys/bus/platform/devices/fingerprint/clk_enable
+    chmod 0660 /sys/bus/platform/devices/fingerprint/clk_enable
+    chown system system /sys/bus/platform/devices/fingerprint/power_ctrl
+    chmod 0660 /sys/bus/platform/devices/fingerprint/power_ctrl
 
 on boot
     #GOODIX
