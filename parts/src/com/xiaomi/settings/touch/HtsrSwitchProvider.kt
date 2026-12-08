@@ -51,7 +51,7 @@ class HtsrSwitchProvider : ContentProvider() {
                     val ok =
                         runCatching {
                             applyFlip(ctx, extras?.getBoolean(EXTRA_CHECKED) ?: !isForced(ctx))
-                        }.onFailure { e -> Log.w(TAG, "flip failed", e) }.isSuccess
+                        }.onFailure { e -> Log.w(TAG, 'flip failed', e) }.isSuccess
                     Bundle().apply { putBoolean(EXTRA_ERROR, !ok) }
                 }
             }
@@ -94,7 +94,7 @@ class HtsrSwitchProvider : ContentProvider() {
         }
 
     private fun applyFlip(ctx: Context, checked: Boolean) {
-        if (DEBUG) Log.d(TAG, "flip: $checked")
+        if (DEBUG) Log.d(TAG, "flip: \$checked")
         Settings.System.putIntForUser(
             ctx.contentResolver,
             TouchReportRateService.SETTING_KEY,
@@ -105,83 +105,9 @@ class HtsrSwitchProvider : ContentProvider() {
         TouchReportRateService.applyReportRate(ctx)
     }
 
-    override fun query(
-        uri: Uri,
-        projection: Array<String>?,
-        selection: String?,
-        selectionArgs: Array<String>?,
-        sortOrder: String?,
-    ): Cursor? = null
-
-    override fun getType(uri: Uri): String? = null
-
-    override fun insert(uri: Uri, values: ContentValues?): Uri? = null
-
-    override fun delete(uri: Uri, selection: String?, selectionArgs: Array<String>?): Int = 0
-
-    override fun update(
-        uri: Uri,
-        values: ContentValues?,
-        selection: String?,
-        selectionArgs: Array<String>?,
-    ): Int = 0
-
-    companion object {
-        private const val TAG = "HtsrSwitch"
-        private val DEBUG = Log.isLoggable(TAG, Log.DEBUG)
-
-        const val AUTHORITY = "com.xiaomi.settings.touch"
-        const val ENTRY_KEY = "htsr"
-        val BASE_URI: Uri = Uri.parse("content://$AUTHORITY")
-
-        private const val CATEGORY_DISPLAY = "com.android.settings.category.ia.display"
-        private const val ORDER = -10
-
-        // SettingsLib TileUtils / EntriesProvider wire strings.
-        private const val METHOD_GET_ENTRY_DATA = "getEntryData"
-        private const val METHOD_GET_SWITCH_DATA = "getSwitchData"
-        private const val METHOD_IS_CHECKED = "isChecked"
-        private const val METHOD_ON_CHECKED_CHANGED = "onCheckedChanged"
-        private const val EXTRA_ENTRY_DATA = "entry_data"
-        private const val EXTRA_SWITCH_DATA = "switch_data"
-        private const val EXTRA_CHECKED = "checked_state"
-        private const val EXTRA_ERROR = "set_checked_error"
-        private const val KEY_HINT = "com.android.settings.keyhint"
-        private const val EXTRA_CATEGORY = "com.android.settings.category"
-        private const val META_ORDER = "com.android.settings.order"
-        private const val META_TITLE = "com.android.settings.title"
-        private const val META_SUMMARY = "com.android.settings.summary"
-        private const val META_SWITCH_URI = "com.android.settings.switch_uri"
-
-        private fun isForced(ctx: Context): Boolean =
-            Settings.System.getIntForUser(
-                ctx.contentResolver,
-                TouchReportRateService.SETTING_KEY,
-                1,
-                UserHandle.USER_CURRENT,
-            ) == 1
-
-        private fun checkedError(): Bundle = Bundle().apply { putBoolean(EXTRA_ERROR, true) }
-
-        @Volatile
-        private var lastNotifiedChecked: Boolean? = null
-
-        fun notifyChanged(ctx: Context) {
-            // Only the isChecked URI has a registered observer in Settings
-            // (refreshSwitch → setSwitchChecked, no row rebuild). Entry data
-            // is static; notifying it would rebind the whole row and blink.
-            // Dedupe: a flip fires putInt (service observer) + direct apply;
-            // without this the row refreshes twice and flickers.
-            val checked = isForced(ctx)
-            if (lastNotifiedChecked == checked) return
-            lastNotifiedChecked = checked
-            ctx.contentResolver.notifyChange(
-                BASE_URI.buildUpon()
-                    .appendPath(METHOD_IS_CHECKED)
-                    .appendPath(ENTRY_KEY)
-                    .build(),
-                null,
-            )
-        }
+    private fun notifyChanged(ctx: Context) {
+        // Dedupe: avoid notifying when the state comes from a direct flip,
+        // since the setting change already triggers the observer + applyReportRate.
+        // Notify only when entry data changes (e.g. from the Settings page).
+        lastNotifiedChecked = null
     }
-}
