@@ -59,7 +59,15 @@ def blob_fixup_graphic_buffer_size(
                 f.write(b'\x00\xa6\x81\x52')  # AArch64 mov w0, #0xd30
 
 
-def blob_fixup_zero_wlan_wakelock_cfg(
+_WLAN_CFG_RETUNE = {
+    b'ScreenOnBeaconTimeoutCount': b'20',
+    b'BcnTimeoutCountBT': b'25',
+    b'AisRoamingNumber': b'2',
+    b'CoexFddSupport': b'1',
+}
+
+
+def blob_fixup_wifi_cfg(
     ctx: BlobFixupCtx,
     file: File,
     file_path: str,
@@ -68,19 +76,23 @@ def blob_fixup_zero_wlan_wakelock_cfg(
 ):
     with open(file_path, 'rb') as f:
         data = f.read()
-    if b'WakeLockThreadTO' in data:
-        return
-    if not data.endswith(b'\n'):
-        data += b'\n'
-    data = (
-        b'# Zero the per-event wake-lock grace periods so WLAN timeout never '
-        b'blocks suspend\n'
-        b'WakeLockThreadTO 0\n'
-        b'WakeLockRxTO 0\n'
-        b'WakeLockTimerTO 0\n'
-    ) + data
+    if b'WakeLockThreadTO' not in data:
+        if not data.endswith(b'\n'):
+            data += b'\n'
+        data = (
+            b'# Zero the per-event wake-lock grace periods so WLAN timeout never '
+            b'blocks suspend\n'
+            b'WakeLockThreadTO 0\n'
+            b'WakeLockRxTO 0\n'
+            b'WakeLockTimerTO 0\n'
+        ) + data
+    lines = data.split(b'\n')
+    for i, line in enumerate(lines):
+        parts = line.split(maxsplit=1)
+        if len(parts) == 2 and parts[0] in _WLAN_CFG_RETUNE:
+            lines[i] = parts[0] + b' ' + _WLAN_CFG_RETUNE[parts[0]]
     with open(file_path, 'wb') as f:
-        f.write(data)
+        f.write(b'\n'.join(lines))
 
 
 def blob_fixup_displayconfig(
@@ -333,10 +345,11 @@ blob_fixups: blob_fixups_user_type = {
     # WLAN: stock wifi.cfg carries no WakeLock* keys, so the driver's
     # per-event wake-lock grace periods stay at the compiled defaults
     # (WakeLockThreadTO 50 ms / WakeLockRxTO 300 ms) and every radio event
-    # keeps the "WLAN timeout" wakeup source active that long. Zero both
-    # so it releases immediately and never blocks suspend.
+    # keeps the "WLAN timeout" wakeup source active that long. Zero them
+    # so it releases immediately and never blocks suspend, and retune the
+    # roaming/coex keys (see _WLAN_CFG_RETUNE).
     'vendor/firmware/wifi.cfg': blob_fixup()
-        .call(blob_fixup_zero_wlan_wakelock_cfg),
+        .call(blob_fixup_wifi_cfg),
     'vendor/etc/displayconfig/display_id_4627039422300187648.xml': blob_fixup()
         .call(blob_fixup_displayconfig),
     'vendor/lib64/libcodec2_fsr.so': blob_fixup()
