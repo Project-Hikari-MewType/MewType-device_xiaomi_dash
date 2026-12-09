@@ -2298,6 +2298,17 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex.smartratswitch-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so
 
+# Radio (Engineer Mode)
+system_ext/app/EngineerMode/EngineerMode.apk
+system_ext/lib64/libem_support_jni.so
+vendor/bin/em_hidl
+vendor/etc/init/em_hal_user.rc
+vendor/etc/vintf/manifest/em_hal_service.xml
+vendor/lib64/libbluetooth_relayer.so
+vendor/lib64/libbluetoothem_mtk.so
+vendor/lib64/libwifitest.so
+vendor/lib64/vendor.mediatek.hardware.engineermode-V2-ndk.so
+
 # Sensors
 odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl
 odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc
