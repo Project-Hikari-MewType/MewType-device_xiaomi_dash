@@ -2300,6 +2300,14 @@ vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so
 
 # Radio (Engineer Mode)
 system_ext/app/EngineerMode/EngineerMode.apk
+system_ext/etc/dynamic_em/BandMode_dynamic.xml
+system_ext/etc/dynamic_em/MD_SAR_and_PD_Feature_Control_dynamic.xml
+system_ext/etc/dynamic_em/antenna/Antenna_Force_dynamic.xml
+system_ext/etc/dynamic_em/antenna/ASD_Scenario_Detection_dynamic.xml
+system_ext/etc/dynamic_em/antenna/UAC_Condition_dynamic.xml
+system_ext/etc/dynamic_em/antenna/UAC_Information_Monitor_dynamic.xml
+system_ext/etc/dynamic_em/antenna/UAC_Scenario_dynamic.xml
+system_ext/etc/dynamic_em/antenna/tuner/MTK_Tuner_Controller_dynamic.xml
 system_ext/lib64/libem_support_jni.so
 vendor/bin/em_hidl
 vendor/etc/init/em_hal_user.rc
