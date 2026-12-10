@@ -25,4 +25,4 @@ vcp.img;AB
 preloader_dash.bin:preloader_raw.img;AB|16f73709c9ebf12828a40dc977a593a4a9573665
 
 # LK
-dash-fenrir.bin:lk.img;AB|d25118309fe0f77ae26ba0473592ad62fbf80d99
+dash-fenrir.bin:lk.img;AB|adb4a093e2a7495b488dec314c44b42bbec65861
