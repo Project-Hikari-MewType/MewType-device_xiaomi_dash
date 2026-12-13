@@ -97,8 +97,13 @@ bool setDeviceSpecificMode(Mode type, bool enabled) {
             return true;
         }
         case Mode::GAME: {
+          // Touch tuning below; return false so Power::setMode() falls through
+          // to its generic DoHint("GAME")/EndHint("GAME") dispatch and the
+          // GAME actions in powerhint.json actually take effect.
           auto touchfeature = getTouchFeatureService();
           if (touchfeature == nullptr) {
+            LOG(ERROR) << "Failed to get touchfeature service, GAME perf hint "
+                       << (enabled ? "applied" : "removed") << " without touch tuning";
             return false;
           }
 
@@ -140,7 +145,7 @@ bool setDeviceSpecificMode(Mode type, bool enabled) {
             return false;
           }
 
-          return true;
+          return false;
         }
         default:
             return false;
