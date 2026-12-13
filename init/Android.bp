@@ -101,6 +101,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.reverse_charging.rc",
+    src: "init.reverse_charging.rc",
+    relative_install_path: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "init.pstore.rc",
     src: "init.pstore.rc",
     relative_install_path: "init/hw",

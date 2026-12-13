@@ -169,3 +169,8 @@ genfscon sysfs /devices/virtual/gpsmdl-mpets/gpsmdl-mpets/wakeup u:object_r:sysf
 genfscon sysfs /devices/virtual/gpsmdl-nmea/gpsmdl-nmea/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/gpsmdl-pmtk/gpsmdl-pmtk/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/gpsmdl-scpts/gpsmdl-scpts/wakeup u:object_r:sysfs_wakeup:s0
+
+# Wireless charging
+genfscon sysfs /devices/platform/charger/power_supply/wireless u:object_r:sysfs_wireless_supply:s0
+genfscon sysfs /devices/platform/charger_gl/power_supply/wireless u:object_r:sysfs_wireless_supply:s0
+genfscon sysfs /devices/platform/soc/13ab0000.i2c/i2c-7/7-0038 u:object_r:sysfs_wireless_supply:s0

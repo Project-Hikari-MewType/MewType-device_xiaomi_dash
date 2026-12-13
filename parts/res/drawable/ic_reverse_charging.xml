@@ -1,0 +1,22 @@
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- phone outline -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeWidth="1.8"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:pathData="M7,2.8h10a2.2,2.2 0,0 1,2.2 2.2v14a2.2,2.2 0,0 1,-2.2 2.2H7a2.2,2.2 0,0 1,-2.2 -2.2V5a2.2,2.2 0,0 1,2.2 -2.2z" />
+    <!-- power share arrow pointing out -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M9.5,15.5h5v-3h1.7L12,9.2 7.8,12.5h1.7z" />
+</vector>

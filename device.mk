@@ -233,6 +233,7 @@ PRODUCT_PACKAGES += \
     init.mtkgki.rc \
     init.pstore.rc \
     init.project.rc \
+    init.reverse_charging.rc \
     init.sensor_2_0.rc
 
 PRODUCT_PACKAGES += \

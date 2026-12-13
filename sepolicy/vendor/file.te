@@ -46,3 +46,6 @@ type vendor_sysfs_touch, fs_type, sysfs_type;
 
 # Touchfeature
 type vendor_touchfeature_device, dev_type;
+
+# Wireless charging
+type sysfs_wireless_supply, fs_type, sysfs_type;
