@@ -7,7 +7,6 @@ ccu.img;AB
 connsys_gnss.img;AB
 countrycode.img;AB
 dpm.img;AB
-dtbo.img;AB
 gpueb.img;AB
 gz.img;AB
 mcf_ota.img;AB
