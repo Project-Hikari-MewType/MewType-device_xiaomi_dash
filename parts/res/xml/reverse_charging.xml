@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/reverse_charging_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="reverse_charging_enable"
+        android:title="@string/reverse_charging_title"
+        android:summary="@string/reverse_charging_summary"
+        android:defaultValue="false" />
+
+    <Preference
+        android:key="reverse_charging_warning"
+        android:title="@string/reverse_charging_warning_title"
+        android:summary="@string/reverse_charging_warning_summary"
+        android:selectable="false" />
+
+</PreferenceScreen>

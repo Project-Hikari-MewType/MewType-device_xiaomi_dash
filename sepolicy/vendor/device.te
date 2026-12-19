@@ -1,0 +1,14 @@
+# Audio
+type fs16xx_device, dev_type;
+
+# DisplayFeature
+type vendor_displayfeature_device, dev_type;
+
+# Partitions
+type countrycode_block_device, dev_type;
+
+# TouchFeature
+type touchfeature_device, dev_type;
+
+# Camera DSAC direct-I/O DMA mapper node (ueventd.mt6991.rc creates it).
+type dio_dma_mapper_device, dev_type;

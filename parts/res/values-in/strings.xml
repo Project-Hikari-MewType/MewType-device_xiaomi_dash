@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- App Name -->
+    <string name="app_name">Xiaomi Parts</string>
+
+    <!-- Touch settings -->
+    <string name="touch_title">Laju Sampling Sentuh Tinggi</string>
+    <string name="touch_row_summary">Paksa 120Hz di semua tempat. Saat nonaktif, laju tinggi hanya berlaku di game</string>
+    <string name="touch_tile_forced">Dipaksa di semua tempat</string>
+    <string name="touch_tile_auto">Hanya game</string>
+    <string name="touch_tile_gaming">Mode Game AKTIF</string>
+
+    <!-- Back light effects (AW21024 RGB LED) -->
+    <string name="light_settings_title">Efek Lampu Belakang</string>
+    <string name="led_controls_title">Kontrol LED</string>
+    <string name="led_brightness_control_title">Kontrol Kecerahan LED</string>
+    <string name="led_gradient_speed_title">Kecepatan Gradien LED</string>
+    <string name="light_reset_default">Atur ulang ke bawaan</string>
+    <string name="led_color_title">Warna</string>
+    <string name="light_settings_summary">Notifikasi visual dan efek lampu yang dipersonalisasi</string>
+    <string name="light_enable_title">Aktifkan efek lampu belakang</string>
+    <string name="light_incoming_call_title">Panggilan masuk</string>
+    <string name="light_incoming_call_summary">Lampu berdenyut saat panggilan masuk</string>
+    <string name="light_camera_title">Indikator status kamera</string>
+    <string name="light_camera_summary">Nyalakan lampu belakang saat kamera digunakan</string>
+    <string name="light_notifications_title">Notifikasi</string>
+    <string name="light_notifications_summary">Lampu berdenyut untuk notifikasi aplikasi</string>
+    <string name="light_notifications_apps_title">Pilih aplikasi untuk notifikasi</string>
+    <string name="light_notif_access_title">Akses notifikasi</string>
+    <string name="light_notif_access_summary">Izinkan membaca notifikasi untuk menyalakan lampu</string>
+    <string name="light_dynamic_notifications_title">Notifikasi dinamis</string>
+    <string name="light_dynamic_notifications_summary">Lampu atas dan bawah berdenyut dengan warna acak berbeda</string>
+    <string name="light_dynamic_notifications_apps_title">Pilih aplikasi untuk notifikasi dinamis</string>
+    <string name="app_selector_default_title">Pilih Aplikasi</string>
+    <string name="light_music_title">Efek lampu berirama</string>
+    <string name="light_music_summary">Mengikuti ketukan, irama, dan bass musik</string>
+    <string name="light_music_apps_title">Pilih aplikasi musik</string>
+    <string name="light_standalone_title">Warna mandiri</string>
+    <string name="light_standalone_summary">Pertahankan lampu menyala dengan warna tertentu</string>
+    <string name="light_standalone_enable_title">Aktifkan lampu mandiri</string>
+    <string name="light_standalone_color_title">Warna mandiri</string>
+    <string name="light_game_mode_title">Mode game</string>
+    <string name="light_game_mode_summary">Aktifkan lampu bernapas saat bermain game</string>
+    <string name="light_game_mode_apps_title">Pilih game</string>
+    <string name="light_charging_title">Status pengisian daya</string>
+    <string name="light_charging_summary">Lampu berdenyut saat mengisi daya</string>
+    <string name="light_charging_mode_title">Mode efek pengisian daya</string>
+    <string name="light_tile_on">Efek aktif</string>
+    <string name="light_tile_off">Efek nonaktif</string>
+</resources>
