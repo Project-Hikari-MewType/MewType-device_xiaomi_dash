@@ -15961,22 +15961,6 @@ static int mtk_dsi_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 		dual_te_init((struct drm_crtc *)params);
 	}
 		break;
-#ifdef CONFIG_MI_DISP_ESD_CHECK
-	case ESD_RESTORE_BACKLIGHT:
-	{
-		struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
-
-		panel_ext = mtk_dsi_get_panel_ext(comp);
-		if (panel_ext && panel_ext->funcs &&
-				panel_ext->funcs->esd_restore_backlight) {
-#ifdef CONFIG_MI_DISP_PANEL_COUNT
-			mi_dsi_panel_count_enter(dsi->panel, PANEL_ESD, 1, 1);
-#endif
-			panel_ext->funcs->esd_restore_backlight(dsi->panel);
-		}
-	}
-		break;
-#endif
 	case DSI_GET_LINE_TIME_NS:
 	{
 		struct mtk_drm_crtc *mtk_crtc = comp->mtk_crtc;

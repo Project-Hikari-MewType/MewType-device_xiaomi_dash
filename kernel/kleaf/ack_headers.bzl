@@ -3840,6 +3840,7 @@ ack_headers = [
 	"//kernel-{}:kernel/trace/tracing_map.h".format(kernel_version),
 	"//kernel-{}:kernel/uid16.h".format(kernel_version),
 	"//kernel-{}:kernel/workqueue_internal.h".format(kernel_version),
+	"//kernel-{}:mm/swap.h".format(kernel_version),
 	"//kernel-{}:net/6lowpan/6lowpan_i.h".format(kernel_version),
 	"//kernel-{}:net/6lowpan/nhc.h".format(kernel_version),
 	"//kernel-{}:net/8021q/vlan.h".format(kernel_version),

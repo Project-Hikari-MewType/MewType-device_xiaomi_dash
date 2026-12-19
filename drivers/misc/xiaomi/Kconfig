@@ -4,7 +4,13 @@
 #
 
 menu "Xiaomi Misc devices"
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/xiaomi/hwid/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/misc/xiaomi/miev/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/xiaomi/debug_ext/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/xiaomi/mi_memory/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/xiaomi/perf_actuator/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/xiaomi/miicmpfilter/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/xiaomi/xm_power/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/misc/xiaomi/iorap2/Kconfig"
 endmenu
 

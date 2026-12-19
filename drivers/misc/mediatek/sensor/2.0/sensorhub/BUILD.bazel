@@ -38,7 +38,6 @@ define_mgk_ddk_ko(
         "//kernel_device_modules-{}/drivers/misc/mediatek/sensor/2.0/core:hf_manager".format(kernel_version),
 	"//kernel_device_modules-{}/drivers/misc/mediatek/scp/rv:scp".format(kernel_version),
 	"//kernel_device_modules-{}/drivers/soc/mediatek:mtk_tinysys_ipi".format(kernel_version),
-	"//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_policy:main_chg".format(kernel_version),
     ],
 )
 

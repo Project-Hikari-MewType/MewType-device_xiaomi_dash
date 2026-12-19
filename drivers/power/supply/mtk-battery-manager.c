@@ -25,7 +25,6 @@
 #include <linux/suspend.h>
 #include <linux/vmalloc.h>
 #include <net/sock.h>
-#include "hq_chg/charger_class/hq_charger_class.h"
 
 #include "mtk_battery.h"
 #include "mtk_gauge.h"
@@ -108,12 +107,6 @@ static int shutdown_event_handler(struct mtk_battery *gm)
 	//struct shutdown_controller *sdc = &gm->bm->sdc;
 	struct battery_shutdown_unit *sdu = &gm->bm->sdc.bat[gm->id];
 
-	/* O6 code for HQFEAT-113939 by shaowen at 2025/06/28 start */
-	gm->charger = charger_find_dev_by_name("primary_chg");
-	if (!gm->charger)
-		pr_debug("failed to master charge device\n");
-	/* O6 code for HQFEAT-113939 by shaowen at 2025/06/28 end */
-
 	tmp_duraction.tv_sec = 0;
 	tmp_duraction.tv_nsec = 0;
 
@@ -148,15 +141,9 @@ static int shutdown_event_handler(struct mtk_battery *gm)
 			polling++;
 			if (is_single && tmp_duraction.tv_sec >= SHUTDOWN_TIME) {
 				pr_debug("soc zero notify zero percent after %d\n", (int)tmp_duraction.tv_sec);
-				/* O6 code for HQFEAT-113939 by shaowen at 2025/06/28 start */
-				//disable otg before shutdown
-				if (gm->charger != NULL)
-					charger_set_otg(gm->charger, false);
-				/* O6 code for HQFEAT-113939 by shaowen at 2025/06/28 end */
 				return next_waketime(polling);
 			}
-		} else if (current_soc > 0) {
-			sdu->shutdown_status.is_soc_zero_percent = false;
+		} else if (current_soc > 0) {			sdu->shutdown_status.is_soc_zero_percent = false;
 		} else {
 			/* ui_soc is not zero, check it after 10s */
 			sdu->pre_time[SOC_ZERO_PERCENT] = now;
@@ -176,11 +163,6 @@ static int shutdown_event_handler(struct mtk_battery *gm)
 			tmp_duraction = ktime_to_timespec64(duraction);
 			if (is_single && tmp_duraction.tv_sec >= SHUTDOWN_TIME) {
 				pr_debug("uisoc one notify zero percent after %d\n", (int)tmp_duraction.tv_sec);
-				/* O6 code for HQFEAT-113939 by shaowen at 2025/06/28 start */
-				//disable otg before shutdown
-				if (gm->charger != NULL)
-					charger_set_otg(gm->charger, false);
-				/* O6 code for HQFEAT-113939 by shaowen at 2025/06/28 end */
 				return next_waketime(polling);
 			}
 		} else if (now_current > 0 && current_soc > 0) {
@@ -280,11 +262,6 @@ static int shutdown_event_handler(struct mtk_battery *gm)
 				if (is_single && tmp_duraction.tv_sec >= SHUTDOWN_TIME) {
 					pr_debug("low bat zero percent, over %d second\n",
 						SHUTDOWN_TIME);
-					/* O6 code for HQFEAT-113939 by shaowen at 2025/06/28 start */
-					//disable otg before shutdown
-					if (gm->charger != NULL)
-						charger_set_otg(gm->charger, false);
-					/* O6 code for HQFEAT-113939 by shaowen at 2025/06/28 end */
 					return next_waketime(polling);
 				}
 			}

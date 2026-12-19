@@ -33,6 +33,7 @@
 #include <linux/slab.h>
 #include <linux/spinlock.h>
 #include <linux/string.h>
+#include "ufs-mediatek.h"
 #include <linux/uaccess.h>
 #include <linux/unistd.h>
 #include <linux/version.h>
@@ -45,6 +46,8 @@
 #include <linux/platform_device.h>
 #include "ufs-mediatek-sip.h"
 #include "ufs-mediatek.h"
+#include "ufs-mediatek-rpmb.h"
+#include <ufs/ufshcd.h>
 #endif
 
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_MMC_MTK_PRO)

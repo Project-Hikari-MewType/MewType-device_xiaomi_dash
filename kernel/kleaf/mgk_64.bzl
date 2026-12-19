@@ -546,7 +546,7 @@ mgk_64_kleaf_device_modules_srcs = [
     "//kernel_device_modules-{}/drivers/misc/mediatek/performance/game:srcs".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/performance/fpsgo_v8:ddk_srcs".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/performance/fpsgo_v3:ddk_srcs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/input/touchscreen/lct_tp:ddk_srcs".format(kernel_version),
+    "//kernel_device_modules-{}/drivers/input/touchscreen/lct_tp:ddk_src".format(kernel_version),
 # MIUI ADD: Performance_TurboSched
     "//kernel_device_modules-{}/drivers/mihw:srcs".format(kernel_version),
 # END: Performance_TurboSched
@@ -685,23 +685,6 @@ mgk_64_kleaf_device_modules_kconfigs = [
     "//kernel_device_modules-{}/drivers/phy/mediatek:ddk_kconfigs".format(kernel_version),
     "//kernel_device_modules-{}/drivers/pinctrl/mediatek:ddk_kconfigs".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply/ufcs:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/common:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_policy:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger/protocol:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger/subpmic:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sy_charger:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sy_charger/subpmic:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/nu_charger:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/nu_charger/subpmic:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/fuelgauge:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/bq_charger:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/battery_secrete:ddk_kconfigs".format(kernel_version),
-   "//kernel_device_modules-{}/drivers/power/supply/hq_chg/tiny_battery_secrete:ddk_kconfigs".format(kernel_version),
-   "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger/protocol/bc12:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sy_charger/protocol:ddk_kconfigs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sy_charger/protocol/bc12:ddk_kconfigs".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:ddk_kconfigs".format(kernel_version),
     "//kernel_device_modules-{}/drivers/input/haptic_86224:ddk_kconfigs".format(kernel_version),
     "//kernel_device_modules-{}/drivers/input/fs3xxx_haptic_31:ddk_kconfigs".format(kernel_version),
@@ -1171,9 +1154,6 @@ mgk_64_kleaf_device_modules = [
     "//kernel_device_modules-{}/drivers/power/supply:bq2589x_charger".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:charger_class".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:mm8013".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply:mt6357_battery".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply:mt6358_battery".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply:mt6359p_battery".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:mtk_2p_charger".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:mtk_battery_manager".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:mtk_charger_algorithm_class".format(kernel_version),
@@ -1189,38 +1169,6 @@ mgk_64_kleaf_device_modules = [
     "//kernel_device_modules-{}/drivers/power/supply:mtk_pep50".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:mtk_pep50p".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:mtk_ufcs_adapter".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/tiny_battery_secrete:battery_auth_class".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/tiny_battery_secrete:ds28e30_verify".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/tiny_battery_secrete:slg_verify".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/tiny_battery_secrete:stick_verify".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/bq_charger:bq25960_charger".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_class:hq_adapter_class".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_class:hq_charger_class".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_class:hq_fg_class".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_class:hq_cp_class".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_class:hq_led_class".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_class:xm_adapter_class".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_policy:main_chg".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_policy:hq_cp_policy".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_policy:hq_pd_adapter".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_policy:xm_pd_adapter".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_policy:xm_chg_dfs".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_policy:hq_qc_policy".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/common:hq_voter".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/common:hq_notify".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/fuelgauge:bq28z610".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/fuelgauge:hq_fuel_algorithm".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/nu_charger/chargerpump:nu2115".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/nu_charger/subpmic:subpmic_nu".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/nu_charger/subpmic:subpmic_base".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger:sc8541_charger".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger/protocol/bc12:soft_bc12".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger/subpmic:subpmic_charger".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger/subpmic:subpmic".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger/subpmic:subpmic_cid".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sc_charger/subpmic:subpmic_chargerpump".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sy_charger/subpmic:subpmic_sy_charger".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/power/supply/hq_chg/sy_charger/subpmic:subpmic_sy".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:rt9490-charger".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:rt9758-charger".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:rt9759".format(kernel_version),
@@ -1355,7 +1303,6 @@ mgk_64_kleaf_device_modules = [
     "//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr:mtk_cm_ipi".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/smi:mtk-smi-dbg".format(kernel_version),
     "//kernel_device_modules-{}/drivers/ufs:ufs-mediatek-dbg".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/ufs:ufs-mediatek-mod".format(kernel_version),
     "//kernel_device_modules-{}/drivers/ufs:ufs-mediatek-mod-ise".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/hw_sem:mtk-hw-semaphore".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/cmdq/mailbox:mtk-cmdq-drv-ext".format(kernel_version),
@@ -1366,7 +1313,6 @@ mgk_64_kleaf_device_modules = [
     "//kernel_device_modules-{}/drivers/misc/mediatek/mm_monitor:mtk-mm-monitor-controller".format(kernel_version),
     "//kernel_device_modules-{}/drivers/interconnect/mediatek:mmqos-common".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/mmqos:mmqos_wrapper".format(kernel_version),
-    "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2/v1:mediatek_drm_v1".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/cmdq/mailbox:cmdq-sec-drv".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/mddp:mddp".format(kernel_version),
     "//kernel_device_modules-{}/drivers/misc/mediatek/apusys/sapu:sapu".format(kernel_version),
@@ -2222,6 +2168,21 @@ mgk_64_platform_device_user_modules = {
 
 
 def get_overlay_modules_list():
+    if "dash" in DEFCONFIG_OVERLAYS:
+        # dash: drop DDK modules the 6.6 dash build never shipped and that
+        # nothing else depends on (see /tmp/k612_modules_report.md).
+        for m in list(mgk_64_kleaf_device_modules):
+            if m.split(":")[-1].split(".")[0] in [
+                "bq25960_charger",
+                "flashlights",
+                "nu2115",
+                "subpmic_sy",
+                "trusty-smc",
+                "trusty-test",
+                "xm_chg_dfs",
+            ]:
+                mgk_64_kleaf_device_modules.remove(m)
+
     if "auto.config" in DEFCONFIG_OVERLAYS:
         mgk_64_platform_device_modules.update({"drivers/clk/mediatek/clk-mt6991-ivi.ko":"mt6991"})
         mgk_64_platform_device_modules.update({"drivers/soc/mediatek/mtk-scpsys-mt6991-ivi.ko":"mt6991"})
@@ -5051,3 +5012,16 @@ def get_overlay_modules_list():
 
 
 get_overlay_modules_list()
+
+# kernel_dist: package built kernel modules for distribution
+# Run via: ./tools/bazel run --repo_env=KERNEL_VERSION=kernel-6.12 #   --repo_env=DEFCONFIG_OVERLAYS=dash.config #   --repo_env=SUPPORT_PLATFORM=mt6991 #   --repo_env=KERNEL_BUILD_VARIANT=user \
+#   //kernel_device_modules-6.12:kernel_dist -- --destdir=$(KERNEL_OUT)
+pkg_dist = [
+    "#kernel_device_modules-{}/drivers/misc/xiaomi/iorap2:iorap2".format(kernel_version),
+    "#kernel_device_modules-{}/drivers/misc/xiaomi/miev:miev".format(kernel_version),
+] + mgk_module_outs
+
+# Note: In a full AOSP build, kernel_dist would run make modules_install
+# or package the .ko files to the kernel output directory.
+# For now, this target serves as a dependency marker.
+

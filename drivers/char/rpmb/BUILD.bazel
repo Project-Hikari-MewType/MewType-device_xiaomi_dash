@@ -84,7 +84,7 @@ define_mgk_ddk_ko(
 	ko_deps = [
 		"//kernel_device_modules-{}/drivers/tee/gud:mcDrvModule".format(kernel_version),
 		"//kernel_device_modules-{}/drivers/char/rpmb:rpmb".format(kernel_version),
-		"//kernel_device_modules-{}/drivers/ufs:ufs-mediatek-mod".format(kernel_version),
+		"//kernel_device_modules-{}/drivers/ufs:ufs-mediatek-mod-ise".format(kernel_version),
 	],
 	includes = [
 		".",

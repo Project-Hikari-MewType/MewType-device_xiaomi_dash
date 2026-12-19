@@ -1,0 +1,12 @@
+build --repo_env=KERNEL_VERSION=kernel-6.12
+build --repo_env=DEFCONFIG_OVERLAYS=dash.config
+build --repo_env=SUPPORT_PLATFORM=mt6991
+build --repo_env=KERNEL_BUILD_VARIANT=user
+build --//build/bazel_mgk_rules:kernel_version=6.12
+# Allow DDK modules to include internal GKI headers listed in ack_headers.bzl,
+# as kernel_device_modules-6.12/kernel/kleaf/build.sh does.
+build --allow_ddk_unsafe_headers=1
+build --user_ddk_unsafe_headers=//kernel_device_modules-6.12:mtk_use_gki_unsafe_headers
+# The MTK KMI symbol list does not cover every GKI export used by the Rust
+# binder module; MTK's own kernel_device_modules build.sh passes this flag too.
+build --nokmi_symbol_list_violations_check

@@ -208,7 +208,6 @@ define_mgk_ddk_ko(
 		"//kernel_device_modules-{}/drivers/misc/mediatek/power_throttling:mtk_battery_oc_throttling".format(kernel_version),
 		"//kernel_device_modules-{}/drivers/misc/mediatek/power_throttling:mtk_low_battery_throttling".format(kernel_version),
 		"//kernel_device_modules-{}/drivers/ufs:ufs-mediatek-dbg".format(kernel_version),
-		"//kernel_device_modules-{}/drivers/ufs:ufs-mediatek-mod".format(kernel_version),
 		"//kernel_device_modules-{}/drivers/misc/xiaomi/miev:miev".format(kernel_version),
 	],
 

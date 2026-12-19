@@ -321,4 +321,3 @@ config HUAQIN_SOH2_SUPPORT
                 Say Y here to support soh2 algo
 
 source "$(KCONFIG_EXT_PREFIX)drivers/power/supply/ufcs/Kconfig"
-source "$(KCONFIG_EXT_PREFIX)drivers/power/supply/hq_chg/Kconfig"

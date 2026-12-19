@@ -766,6 +766,7 @@ static void update_history(struct rq *rq, struct task_struct *p,
 
 // MIUI ADD: Performance_TurboSched
 #ifdef CONFIG_METIS_MTK
+	u64 sum = 0, avg = 0;
 	for (widx = 0; widx < sched_ravg_hist_size; widx++) {
 		sum += util_avg_hist[widx];
 	}

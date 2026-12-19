@@ -140,7 +140,6 @@ source "$(KCONFIG_EXT_PREFIX)/drivers/video/backlight/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)/drivers/trusty/Kconfig"
 
-source "$(KCONFIG_EXT_PREFIX)drivers/power/supply/hq_chg/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/misc/mediatek/kswapd_aff/Kconfig
 
@@ -151,3 +150,6 @@ source "$(KCONFIG_EXT_PREFIX)/drivers/staging/binder_prio/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/misc/mediatek/zram/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)/drivers/staging/mi_wmark/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/mihw/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/thermal/xiaomi/Kconfig"

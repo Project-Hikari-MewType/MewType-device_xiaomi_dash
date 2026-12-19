@@ -56,6 +56,7 @@ obj-y += drivers/pwm/
 
 obj-y += drivers/mmc/host/
 
+obj-y += drivers/mihw/
 obj-y += drivers/tee/
 
 obj-y += drivers/gpu/drm/mediatek/

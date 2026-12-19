@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config XIAOMI_MTD_LOGGER
+	tristate "Xiaomi reboot logs on block-backed MTD"
+	depends on MTD && BLOCK && m
+	depends on MTD_BLOCK2MTD = n && MTD_OOPS = n
+	help
+	  Build block2mtd and mtdoops with Xiaomi's boot-mode parameters,
+	  deferred block-device discovery and reboot log format.

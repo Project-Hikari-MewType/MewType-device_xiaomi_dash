@@ -30,6 +30,12 @@ mgk_module_ext_outs = [
     "net/mac80211/mac80211.ko",
     "drivers/soc/mediatek/mtk-socinfo.ko",
     "drivers/mmc/core/pwrseq_simple.ko",
+    # dash: generic MTD stack pulled in by dash.config (CONFIG_MTD=m)
+    "drivers/mtd/chips/chipreg.ko",
+    "drivers/mtd/mtd.ko",
+    "drivers/mtd/mtd_blkdevs.ko",
+    "drivers/mtd/mtdblock.ko",
+    "drivers/mtd/parsers/ofpart.ko",
 ]
 
 mgk_module_eng_outs = mgk_module_ext_outs + [

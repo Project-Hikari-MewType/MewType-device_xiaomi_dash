@@ -59,7 +59,6 @@ define_mgk_ddk_ko(
             "//kernel_device_modules-{}/drivers/input/touchscreen/lct_tp:ddk_public_headers".format(kernel_version),
             "//kernel_device_modules-{}/drivers/misc/mediatek/scp/include:scp_public_headers".format(kernel_version),
             "//kernel_device_modules-{}/drivers/power/supply:ddk_public_headers".format(kernel_version),
-            "//kernel_device_modules-{}/drivers/power/supply/hq_chg/charger_class:ddk_public_headers".format(kernel_version),
             "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2:ddk_public_headers".format(kernel_version),
             "//kernel_device_modules-{}/drivers/misc/hq_typec/tcpc:ddk_public_headers".format(kernel_version),
     ],
@@ -74,7 +73,6 @@ define_mgk_ddk_ko(
     ko_deps = [
         "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2:mtk_disp_notify".format(kernel_version),
         "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2:mtk_panel_ext".format(kernel_version),
-        "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2/v1:mediatek_drm_v1".format(kernel_version),
         "//kernel_device_modules-{}/drivers/input/touchscreen/tui_common:tui-common".format(kernel_version),
         "//kernel_device_modules-{}/drivers/i2c/busses:i2c-mt65xx".format(kernel_version),
         "//kernel_device_modules-{}/drivers/input/touchscreen/xiaomi:xiaomi".format(kernel_version),
